@@ -55,11 +55,11 @@ page in the precache and raises `VERSION` when a cached file changed, or
 returning visitors keep the old copy. The same script without `--write` runs
 in CI and fails when either is out of date.
 
-`scripts/build_pages.py` rebuilds the pages set from the prayer book (the evening rule, the Communion pages, Compline and the Three Canons) from `scripts/pg34981.txt`, and the Typika from `scripts/obednitsa.txt` and `scripts/hapgood.txt`, then adds the glossary notes and the Communion page links. Edit those pages through the scripts, not by hand, or the next rebuild overwrites the edit. A rebuild ends by writing the precache list and `VERSION` in `sw.js`; then run the `scripts/check_*.py` checks, which CI also runs.
+`scripts/build_pages.py` rebuilds the pages set from the prayer book (the evening rule, the Communion pages, Compline and the Three Canons) from `scripts/pg34981.txt`, and the Typika from `scripts/obednitsa.txt` and `scripts/hapgood.txt`, then adds the glossary notes, the Communion page links and the link preview tags. Edit those pages through the scripts, not by hand, or the next rebuild overwrites the edit. A rebuild ends by writing the precache list and `VERSION` in `sw.js`; then run the `scripts/check_*.py` checks, which CI also runs.
 
 `art/bars/` holds the ornament bars. The site picks one per day from the date.
 
-`card-1.png` is the image a shared link to the home page shows, named in the `og:image` and `twitter:image` tags of `index.html`. Its source is `scripts/card.html`, which says how to render it. A changed card gets a new file name.
+`card-1.png` is the image a shared link to any page shows. `scripts/add_card_tags.py` writes the Open Graph and Twitter card tags into every page's head, with the title, description and address read from the page itself; run it after adding a page or changing a page's `<h1>` or description. The card's source is `scripts/card.html`, which says how to render it. A changed card gets a new file name, set in `scripts/add_card_tags.py`.
 
 `_headers` sets the Cloudflare Pages caching and security headers. The content
 security policy allows no inline script, so all JavaScript must live in an
