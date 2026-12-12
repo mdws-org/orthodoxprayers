@@ -59,6 +59,8 @@ in CI and fails when either is out of date.
 
 `art/bars/` holds the ornament bars. The site picks one per day from the date.
 
+`card-1.png` is the image a shared link to the home page shows, named in the `og:image` and `twitter:image` tags of `index.html`. Its source is `scripts/card.html`, which says how to render it. A changed card gets a new file name.
+
 `_headers` sets the Cloudflare Pages caching and security headers. The content
 security policy allows no inline script, so all JavaScript must live in an
 external file.
