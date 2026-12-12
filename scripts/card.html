@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card</title>
+<!--
+Source of card-1.png, the image a shared link to the site shows (og:image in
+index.html). Serve the repository root over HTTP, open /scripts/card.html in a
+1200 x 630 viewport at device scale factor 2, and save a screenshot: 2400 x
+1260. The cross is a CSS mask, which does not draw from a file:// URL.
+
+A changed card gets a new file name (card-2.png), because X and the message
+apps keep the image they fetched first for a URL.
+-->
+<style>
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; src: url(../fonts/ebgaramond-var.woff2) format('woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; }
+body {
+    background: #f5edda;
+    color: #3b3226;
+    font-family: 'EB Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 14px;
+}
+/* Rule, cross, rule: 349 + 26 + 52 + 26 + 349 = 802px, the width of the section line. */
+.divider { display: flex; align-items: center; gap: 26px; }
+.divider i { display: block; width: 349px; height: 5px; background: #3b3226; }
+.cross {
+    width: 52px; height: 52px;
+    background: #8f1f1f;
+    -webkit-mask: url(../art/icons/cross-pattee.svg) center / contain no-repeat;
+    mask: url(../art/icons/cross-pattee.svg) center / contain no-repeat;
+}
+h1 { font-weight: 500; font-size: 124px; line-height: 1; letter-spacing: 0.005em; margin-top: 22px; }
+.parts {
+    margin-top: 46px;
+    color: #8f1f1f;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+    text-transform: uppercase;
+}
+.parts span { padding: 0 0.4em; font-size: 1.25em; line-height: 0; position: relative; top: -0.07em; }
+</style>
+</head>
+<body>
+<div class="divider"><i></i><div class="cross"></div><i></i></div>
+<h1>Orthodox Prayers</h1>
+<div class="parts">Morning<span>·</span>Evening<span>·</span>Psalter</div>
+</body>
+</html>
