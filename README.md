@@ -1,5 +1,7 @@
 # Orthodox Prayers
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mdws-org/orthodoxprayers/badge)](https://scorecard.dev/viewer/?uri=github.com/mdws-org/orthodoxprayers)
+
 An Orthodox prayer book for the browser. The pages are set like the printed
 books: black and red, drop caps, an ornament bar at the head of each page. The
 site works offline after the first visit, and it installs to a phone home
@@ -100,5 +102,8 @@ Project Authors, under the same license.
 
 ## License
 
-The code carries no license at this time. The texts and the art remain under
-the rights of their respective holders.
+The code (the HTML structure, CSS, JavaScript and the scripts in `scripts/`)
+is under the MIT License in `LICENSE`. It does not cover the texts, the
+ornament bars, the fonts or `vendor/justif` (MIT, © Lyall Cooper, its own
+`LICENSE`): those remain under the rights of their respective holders, listed
+above.
