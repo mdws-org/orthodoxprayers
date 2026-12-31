@@ -3,8 +3,8 @@
 // VERSION names the cache. CONTENT is the hash of the precached files it was
 // set for: python3 scripts/check_precache.py --write raises VERSION and writes
 // CONTENT when they change, and the check in CI fails when CONTENT is stale.
-const VERSION = "prayers-v68";
-const CONTENT = "151d870f7e550dbf";
+const VERSION = "prayers-v69";
+const CONTENT = "4e538dccda2f83f0";
 const BASE = "/";
 const ASSETS = [
     // Pages: written from the page tree by scripts/check_precache.py --write.
